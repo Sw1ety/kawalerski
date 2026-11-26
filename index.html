@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Egzekucja stanu wolnego 27–29.11.2026 — Plan i Mapa</title>
+  <meta name="description" content="Oficjalny plan operacji, mapa lokalizacji z szybką nawigacją oraz lista rzeczy do spakowania na kawalerski: Wrocław → Jagodna → Górska Chata Jaworek." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #11100f;
+      --bg-elev: #191715;
+      --bg-card: #1f1d1a;
+      --bg-card-hover: #26231f;
+      --border: rgba(242, 232, 213, 0.11);
+      --border-strong: rgba(242, 232, 213, 0.22);
+      --ink: #f3ede2;
+      --ink-muted: #aba193;
+      --ink-dim: #797065;
+      --crimson: #c93b2b;
+      --crimson-hover: #df4837;
+      --crimson-soft: rgba(201, 59, 43, 0.14);
+      --brass: #d4a24c;
+      --brass-soft: rgba(212, 162, 76, 0.14);
+      --pine: #4f8261;
+      --pine-soft: rgba(79, 130, 97, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(201, 59, 43, 0.13), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 25%, rgba(212, 162, 76, 0.06), transparent 60%);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    /* Subtle paper/film grain texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top classified bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 16, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 54px;
+    }
+
+    .case-ref {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .case-ref strong {
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--ink);
+      background: rgba(243, 237, 226, 0.06);
+    }
+
+    .top-nav a.nav-cta {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .top-nav a.nav-cta:hover {
+      background: var(--crimson-hover);
+    }
+
+    /* Hero Dossier Header */
+    .hero {
+      padding: 44px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-kicker .sep {
+      color: var(--ink-dim);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6.2vw, 4.4rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 16px 0 0;
+      max-width: 62ch;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Stamp & Countdown Card */
+    .dossier-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .stamp-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 7px 14px;
+      border: 2px solid var(--crimson);
+      border-radius: 4px;
+      color: var(--crimson);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transform: rotate(-3.5deg);
+      user-select: none;
+      background: rgba(201, 59, 43, 0.05);
+    }
+
+    .stamp-badge .stamp-main {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .stamp-badge .stamp-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .countdown-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      min-width: 248px;
+    }
+
+    .countdown-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+
+    .countdown-values {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .cd-unit {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 6px;
+      padding: 6px 4px;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+
+    /* Quick Stage Strip */
+    .stage-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stage-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .stage-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card);
+      transform: translateY(-1px);
+    }
+
+    .stage-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    .stage-card.stage-sat .stage-tag {
+      color: #7ab58d;
+    }
+
+    .stage-card.stage-sun .stage-tag {
+      color: var(--ink-muted);
+    }
+
+    .stage-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .stage-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Section Headers */
+    section.block {
+      padding: 40px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    /* Filter Pills */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-elev);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--bg-card-hover);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    /* Map Hub Layout */
+    .map-hub {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .map-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .map-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .map-mode-toggle {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .mini-btn.active {
+      background: var(--brass-soft);
+      color: var(--brass);
+      border-color: rgba(212, 162, 76, 0.35);
+    }
+
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background: #141715;
+    }
+
+    #leaflet-map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: none;
+    }
+
+    #leaflet-map.visible {
+      display: block;
+    }
+
+    #svg-map-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(79, 130, 97, 0.14), transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(212, 162, 76, 0.08), transparent 50%),
+        #141514;
+    }
+
+    #svg-map {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Active Location Bar below map */
+    .selected-bar {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .selected-info {
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .selected-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    .selected-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .selected-addr {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .selected-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(243, 237, 226, 0.06);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(243, 237, 226, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      border-color: var(--border);
+      padding: 7px 11px;
+      font-size: 12.5px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: rgba(243, 237, 226, 0.04);
+    }
+
+    /* Locations List Panel */
+    .loc-list-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 575px;
+      overflow-y: auto;
+    }
+
+    .loc-item {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .loc-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .loc-item.active {
+      background: var(--bg-card-hover);
+      border-color: var(--brass);
+    }
+
+    .loc-item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .loc-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .loc-item[data-day="sobota"] .loc-num {
+      background: var(--pine);
+    }
+
+    .loc-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .loc-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brass);
+    }
+
+    .loc-item[data-day="sobota"] .loc-time-row {
+      color: #84be97;
+    }
+
+    .loc-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .loc-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .loc-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      padding-left: 36px;
+      flex-wrap: wrap;
+    }
+
+    .loc-mini-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--crimson-soft);
+      color: #f48c7f;
+      border: 1px solid rgba(201, 59, 43, 0.28);
+      transition: all 0.15s ease;
+    }
+
+    .loc-mini-nav:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .loc-mini-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .loc-mini-copy:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    /* Timeline Schedule */
+    .day-block {
+      margin-bottom: 32px;
+    }
+
+    .day-block.hidden {
+      display: none;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .day-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      background: var(--crimson-soft);
+      color: #f39589;
+      text-transform: uppercase;
+    }
+
+    .day-pill.sat {
+      background: var(--pine-soft);
+      color: #88c59c;
+    }
+
+    .day-pill.sun {
+      background: rgba(243, 237, 226, 0.08);
+      color: var(--ink-muted);
+    }
+
+    .day-summary {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .event-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .event-card::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 23px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid var(--bg);
+    }
+
+    .day-block[data-day="sobota"] .event-card::before {
+      background: var(--pine);
+    }
+
+    .day-block[data-day="niedziela"] .event-card::before {
+      background: var(--brass);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .event-time {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: 0.04em;
+    }
+
+    .event-name {
+      margin: 4px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .event-place {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .event-desc {
+      margin: 12px 0 0;
+      color: #d6cec2;
+      font-size: 14.5px;
+    }
+
+    /* Schedule sub-slots & specs */
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .spec-chip strong {
+      color: var(--brass);
+    }
+
+    .spec-chip.pine strong {
+      color: #88c59c;
+    }
+
+    /* Callout boxes inside cards */
+    .notice-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--brass-soft);
+      border: 1px solid rgba(212, 162, 76, 0.26);
+      font-size: 13.5px;
+      color: #efe2c6;
+    }
+
+    .notice-box.alert {
+      background: var(--crimson-soft);
+      border-color: rgba(201, 59, 43, 0.3);
+      color: #f8d6d2;
+    }
+
+    .notice-box strong {
+      color: #fff;
+    }
+
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Packing Checklist Section */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .pack-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .pack-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pack-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pack-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--brass);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: rgba(243, 237, 226, 0.05);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    .check-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .check-text small {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .check-item.checked .check-text {
+      color: var(--ink-dim);
+      text-decoration: line-through;
+    }
+
+    .pack-footer-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding: 24px 0 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    footer code {
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+    }
+
+    /* Mobile Bottom Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(17, 16, 15, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mobile-dock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .dock-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: rgba(243, 237, 226, 0.04);
+    }
+
+    .dock-link.dock-map {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .dock-link svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: #272420;
+      color: var(--ink);
+      border: 1px solid var(--brass);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Custom Leaflet Overrides */
+    .leaflet-container {
+      background: #141514;
+      font-family: var(--font-sans);
+    }
+    .leaflet-popup-content-wrapper {
+      background: #1f1d1a;
+      color: #f3ede2;
+      border: 1px solid rgba(242, 232, 213, 0.22);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .leaflet-popup-tip {
+      background: #1f1d1a;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #f3ede2;
+      margin-bottom: 2px;
+    }
+    .popup-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+    .popup-addr {
+      color: #aba193;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .popup-nav-btn {
+      display: inline-block;
+      background: var(--crimson);
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      border: 2.5px solid #f3ede2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+    .custom-pin.pin-fri { background: var(--crimson); }
+    .custom-pin.pin-sat { background: var(--pine); }
+    .custom-pin.pin-active {
+      transform: scale(1.18);
+      border-color: var(--brass);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .dossier-meta {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .map-hub {
+        grid-template-columns: 1fr;
+      }
+      .loc-list-panel {
+        max-height: none;
+      }
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-nav {
+        display: none;
+      }
+      .mobile-dock {
+        display: block;
+      }
+      .stage-strip {
+        grid-template-columns: 1fr;
+      }
+      .map-viewport {
+        height: 330px;
+      }
+      .hero {
+        padding-top: 28px;
+      }
+      .event-card {
+        padding: 16px;
+      }
+      .timeline {
+        padding-left: 18px;
+      }
+      .event-card::before {
+        left: -17px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="wrap top-bar-inner">
+      <div class="case-ref">
+        <span>AKTA SPRAWY</span>
+        <strong>EGZ 27–29/11/2026</strong>
+      </div>
+      <nav class="top-nav" aria-label="Główna nawigacja">
+        <a href="#mapa">Mapa i nawigacja</a>
+        <a href="#plan">Harmonogram</a>
+        <a href="#pakowanie">Co spakować</a>
+        <a href="#mapa" class="nav-cta">Szybka nawigacja</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="start">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span>27–29 LISTOPADA 2026</span>
+            <span class="sep">·</span>
+            <span>WROCŁAW → GÓRY BYSTRZYCKIE → WILKANÓW</span>
+          </div>
+          <h1>Egzekucja stanu wolnego</h1>
+          <p class="hero-lead">
+            Kawalerski w formule <strong>„hop on, hop off”</strong> — trzy etapy, wsiadasz tam, gdzie możesz.
+            Poniżej znajdziesz zatwierdzony rozkład jazdy, interaktywną mapę wszystkich punktów z natychmiastowym
+            uruchomieniem nawigacji oraz listę rzeczy do zabrania.
+          </p>
+        </div>
+
+        <div class="dossier-meta">
+          <div class="stamp-badge" aria-label="Status planu: zatwierdzony">
+            <span class="stamp-main">Zatwierdzone</span>
+            <span class="stamp-sub">Sygn. EGZ 27–29/11</span>
+          </div>
+          <div class="countdown-box" id="countdown-box">
+            <div class="countdown-label" id="countdown-label">Do startu (27.11 · 17:45)</div>
+            <div class="countdown-values" id="countdown-values">
+              <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">dni</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">godz</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">min</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">sek</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Stages Quick Overview -->
+      <div class="stage-strip">
+        <a href="#piatek" class="stage-card">
+          <span class="stage-tag">Etap I · Piątek 27.11</span>
+          <span class="stage-title">Wrocław: Gokarty → Prison → Nasyp</span>
+          <span class="stage-sub">Start 17:45 · Tarczyński Arena, Stare Miasto, Pub Odjazd</span>
+        </a>
+        <a href="#sobota" class="stage-card stage-sat">
+          <span class="stage-tag">Etap II · Sobota 28.11</span>
+          <span class="stage-title">Jagodna (977 m) → Chata z balią</span>
+          <span class="stage-sub">Wyjazd ~10:00 · Przełęcz Spalona, potem Wilkanów od 15:00</span>
+        </a>
+        <a href="#niedziela" class="stage-card stage-sun">
+          <span class="stage-tag">Etap III · Niedziela 29.11</span>
+          <span class="stage-title">Wymeldowanie &amp; Powrót</span>
+          <span class="stage-sub">Do 11:00 z chaty · Obiad po trasie do Wrocławia</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MAP & NAVIGATION HUB -->
+    <section class="block" id="mapa">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">01 · Nawigacja i punkty zbiórki</div>
+          <h2 class="section-title">Mapa operacji</h2>
+        </div>
+        <div class="filter-group" role="tablist" aria-label="Filtr mapy">
+          <button class="filter-btn active" data-map-filter="all" type="button">Cała trasa (5)</button>
+          <button class="filter-btn" data-map-filter="piatek" type="button">Piątek: Wrocław (3)</button>
+          <button class="filter-btn" data-map-filter="sobota" type="button">Sobota: Góry i Chata (2)</button>
+        </div>
+      </div>
+
+      <div class="map-hub">
+        <!-- Map Canvas Card -->
+        <div class="map-panel">
+          <div class="map-toolbar">
+            <div class="map-mode-badge" id="map-status-text">
+              Kliknij punkt, aby przybliżyć i włączyć nawigację
+            </div>
+            <div class="map-mode-toggle" id="map-layer-controls" style="display:none;">
+              <button type="button" class="mini-btn active" data-layer="streets">Uliczna</button>
+              <button type="button" class="mini-btn" data-layer="topo">Górska (Topo)</button>
+              <button type="button" class="mini-btn" data-layer="schematic">Schemat</button>
+            </div>
+          </div>
+
+          <div class="map-viewport">
+            <div id="leaflet-map" aria-label="Interaktywna mapa lokalizacji"></div>
+            <div id="svg-map-wrap" aria-label="Schematyczna mapa trasy">
+              <svg id="svg-map" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+          </div>
+
+          <!-- Selected Location Action Bar -->
+          <div class="selected-bar" id="selected-bar">
+            <div class="selected-info">
+              <div class="selected-kicker" id="sel-kicker">PUNKT 1 · PIĄTEK 17:45</div>
+              <div class="selected-name" id="sel-name">Tor Kartingowy Le Mans (Tarczyński Arena)</div>
+              <div class="selected-addr" id="sel-addr">al. Śląska 1, Wrocław · 51.1412, 16.9438</div>
+            </div>
+            <div class="selected-actions">
+              <a id="sel-gmaps-nav" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Nawiguj (Google Maps)
+              </a>
+              <a id="sel-apple-nav" class="btn btn-secondary" href="#" target="_blank" rel="noopener">
+                Apple Maps
+              </a>
+              <button id="sel-copy-gps" class="btn btn-ghost" type="button">
+                Kopiuj GPS
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Location Selector Panel -->
+        <div class="loc-list-panel" id="loc-list-panel" aria-label="Lista lokalizacji">
+          <!-- Populated dynamically by JS from LOCATIONS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED SCHEDULE / TIMELINE -->
+    <section class="block" id="plan">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">02 · Rozkład jazdy</div>
+          <h2 class="section-title">Harmonogram weekendu</h2>
+        </div>
+        <div class="filter-group" role="tablist" aria-label="Filtr dni harmonogramu">
+          <button class="filter-btn active" data-day-filter="all" type="button">Wszystkie dni</button>
+          <button class="filter-btn" data-day-filter="piatek" type="button">Piątek 27.11</button>
+          <button class="filter-btn" data-day-filter="sobota" type="button">Sobota 28.11</button>
+          <button class="filter-btn" data-day-filter="niedziela" type="button">Niedziela 29.11</button>
+        </div>
+      </div>
+
+      <!-- PIĄTEK -->
+      <div class="day-block" data-day="piatek" id="piatek">
+        <div class="day-header">
+          <h3 class="day-title">
+            <span class="day-pill">Etap I</span>
+            Piątek · 27.11.2026
+          </h3>
+          <span class="day-summary">Wrocław · Start 17:45</span>
+        </div>
+
+        <div class="timeline">
+          <!-- 1. Gokarty -->
+          <article class="event-card">
+            <div class="event-top">
+              <div>
+                <div class="event-time">17:45 — ZBIÓRKA · PRZEJAZDY 18:15 &amp; 18:45</div>
+                <h4 class="event-name">Gokarty Le Mans — Tarczyński Arena</h4>
+                <div class="event-place">al. Śląska 1, Wrocław (najniższy poziom parkingu stadionu)</div>
+              </div>
+            </div>
+            <p class="event-desc">
+              Zaczynamy od rywalizacji na krytym torze kartingowym o długości ponad 1100 m z profesjonalnym pomiarem czasu.
+              Zbieramy się punktualnie o <strong>17:45</strong> na rejestrację i odprawę przed startem.
+            </p>
+            <div class="spec-row">
+              <span class="spec-chip"><strong>Zbiórka:</strong> 17:45</span>
+              <span class="spec-chip"><strong>1. przejazd:</strong> 18:15 (10 min)</span>
+              <span class="spec-chip"><strong>2. przejazd:</strong> 18:45 (10 min)</span>
+              <span class="spec-chip"><strong>Format:</strong> 2 × 10 min</span>
+            </div>
+            <div class="event-actions">
+              <button class="btn btn-secondary" type="button" data-focus-loc="gokarty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pokaż na mapie
+              </button>
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=51.141186,16.943807" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Nawiguj (Google Maps)
+              </a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Tor+Kartingowy+Le+Mans+Stadion+Wroc%C5%82aw" target="_blank" rel="noopener">
+                Wizytówka miejsca
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Prison Island -->
+          <article class="event-card">
+            <div class="event-top">
+              <div>
+                <div class="event-time">20:00</div>
+                <h4 class="event-name">Prison Island Wrocław</h4>
+                <div class="event-place">ul. Białoskórnicza 1, 50-134 Wrocław (Stare Miasto)</div>
+              </div>
+            </div>
+            <p class="event-desc">
+              Po gokartach przenosimy się do centrum na drużynowe wyzwanie w więzieniu. Czekają 22 cele z zadaniami na
+              logikę, zręczność i współpracę (od 1,5 do 5 min na celę). Dzielimy się na drużyny 3–4 osobowe, zbieramy
+              punkty na elektroniczny klucz i walczymy w rankingu na żywo.
+            </p>
+            <div class="spec-row">
+              <span class="spec-chip"><strong>Start:</strong> 20:00</span>
+              <span class="spec-chip"><strong>Wyzwania:</strong> 22 cele</span>
+              <span class="spec-chip"><strong>Drużyny:</strong> 3–4 os.</span>
+            </div>
+            <div class="event-actions">
+              <button class="btn btn-secondary" type="button" data-focus-loc="prison">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pokaż na mapie
+              </button>
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Prison+Island+Bia%C5%82osk%C3%B3rnicza+1+Wroc%C5%82aw" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Nawiguj (Google Maps)
+              </a>
+              <a class="btn btn-ghost" href="https://prisonisland-wroclaw.pl/" target="_blank" rel="noopener">
+                Strona Prison Island ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Pub Odjazd -->
+          <article class="event-card">
+            <div class="event-top">
+              <div>
+                <div class="event-time">~21:30 (SZACOWANE DOJŚCIE)</div>
+                <h4 class="event-name">Pub Odjazd — pod Nasypem</h4>
+                <div class="event-place">ul. Wojciecha Bogusławskiego, Wrocław (arkady pod nasypem kolejowym)</div>
+              </div>
+            </div>
+            <p class="event-desc">
+              Po wyjściu z Prison Island idziemy pieszo pod słynny wrocławski Nasyp (ok. 15 min spacerem).
+              Na miejscu piwo, jedzenie i integracja. Dalsza część wieczoru do ustalenia na bieżąco na miejscu.
+            </p>
+            <div class="spec-row">
+              <span class="spec-chip"><strong>Dojście:</strong> ~21:30</span>
+              <span class="spec-chip"><strong>Dystans z Prison Island:</strong> ~1,2 km pieszo</span>
+            </div>
+            <div class="event-actions">
+              <button class="btn btn-secondary" type="button" data-focus-loc="odjazd">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pokaż na mapie
+              </button>
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Odjazd+pub+Bogus%C5%82awskiego+Wroc%C5%82aw&travelmode=walking" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Nawiguj pieszo
+              </a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Odjazd+pub+Bogus%C5%82awskiego+Wroc%C5%82aw" target="_blank" rel="noopener">
+                Otwórz w Google Maps
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SOBOTA -->
+      <div class="day-block" data-day="sobota" id="sobota">
+        <div class="day-header">
+          <h3 class="day-title">
+            <span class="day-pill sat">Etap II</span>
+            Sobota · 28.11.2026
+          </h3>
+          <span class="day-summary">Góry Bystrzyckie &amp; Wilkanów · Start ~10:00</span>
+        </div>
+
+        <div class="timeline">
+          <!-- 4. Wyjazd + Jagodna -->
+          <article class="event-card">
+            <div class="event-top">
+              <div>
+                <div class="event-time">~10:00 WYJAZD Z WROCŁAWIA · TREKKING Z PRZEŁĘCZY SPALONEJ</div>
+                <h4 class="event-name">Zdobywamy Jagodną (977 m n.p.m.) — Korona Gór Polskich</h4>
+                <div class="event-place">Start: Przełęcz Spalona / Schronisko PTTK Jagodna (Spalona 6, Góry Bystrzyckie)</div>
+              </div>
+            </div>
+            <p class="event-desc">
+              Ruszamy z rana ok. <strong>10:00</strong> z Wrocławia (dojazd ok. 2 h) prosto na <strong>Przełęcz Spaloną</strong>.
+              Wchodzimy niebieskim szlakiem na <strong>Jagodną</strong> — na szczycie stoi 23-metrowa wieża widokowa.
+              Na starcie i mecie czeka klimatyczne <strong>Schronisko PTTK Jagodna</strong>, które słynie z bardzo dobrego jedzenia i picia.
+            </p>
+            <div class="spec-row">
+              <span class="spec-chip pine"><strong>Szlak:</strong> niebieski</span>
+              <span class="spec-chip pine"><strong>Dystans:</strong> 8,5 km (tam i z powrotem)</span>
+              <span class="spec-chip pine"><strong>Czas marszu:</strong> ok. 2,5 h</span>
+              <span class="spec-chip pine"><strong>Przewyższenie:</strong> 221 m</span>
+              <span class="spec-chip pine"><strong>Szczyt:</strong> 977 m n.p.m.</span>
+            </div>
+            <div class="notice-box alert">
+              <strong>Uwaga — krótki listopadowy dzień:</strong> Zachód słońca ok. <strong>15:50</strong>.
+              <strong>Czołówki obowiązkowe</strong>, plus ciepłe ubranie i porządne buty w góry!
+            </div>
+            <div class="event-actions">
+              <button class="btn btn-secondary" type="button" data-focus-loc="spalona">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pokaż na mapie
+              </button>
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=50.277112,16.537312" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Nawiguj na Przełęcz Spaloną
+              </a>
+              <a class="btn btn-ghost" href="https://maps.app.goo.gl/fW3WSkamP4ec8q5d9" target="_blank" rel="noopener">
+                Link z arkusza
+              </a>
+              <a class="btn btn-ghost" href="https://hasajacezajace.com/jagodna-gory-bystrzyckie/" target="_blank" rel="noopener">
+                Opis szlaku ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Górska Chata Jaworek -->
+          <article class="event-card">
+            <div class="event-top">
+              <div>
+                <div class="event-time">ZAMELDOWANIE OD 15:00 · WYMELDOWANIE NIEDZIELA 11:00</div>
+                <h4 class="event-name">Górska Chata Jaworek — Grill, Sauna i Balia do rana</h4>
+                <div class="event-place">Wilkanów · Plus Code: 6PGM+XP Wilkanów · GPS: 50.227448, 16.734303</div>
+              </div>
+            </div>
+            <p class="event-desc">
+              Po zejściu z Jagodnej przejeżdżamy prosto na domek (ok. 30 min drogi z Przełęczy Spalonej).
+              Rozpalamy grilla, odpalamy saunę i gorącą balię — wieczorna regeneracja i świętowanie do rana.
+            </p>
+            <div class="spec-row">
+              <span class="spec-chip"><strong>Check-in:</strong> Sobota od 15:00</span>
+              <span class="spec-chip"><strong>Check-out:</strong> Niedziela 11:00</span>
+              <span class="spec-chip pine"><strong>Na miejscu:</strong> Grill · Sauna · Balia</span>
+            </div>
+            <div class="notice-box">
+              <strong>Co jest w domku, a co trzeba zabrać:</strong> Pościel i ręczniki są na miejscu,
+              <strong>ale zabierz dodatkowy ręcznik (do sauny / balii), klapki oraz szlafrok (jeśli masz)</strong>.
+            </div>
+            <div class="event-actions">
+              <button class="btn btn-secondary" type="button" data-focus-loc="chata">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pokaż na mapie
+              </button>
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=50.2274475,16.7343025" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Nawiguj do domku
+              </a>
+              <button class="btn btn-ghost" type="button" data-copy="50.2274475, 16.7343025">
+                Kopiuj GPS
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- NIEDZIELA -->
+      <div class="day-block" data-day="niedziela" id="niedziela">
+        <div class="day-header">
+          <h3 class="day-title">
+            <span class="day-pill sun">Etap III</span>
+            Niedziela · 29.11.2026
+          </h3>
+          <span class="day-summary">Wilkanów → Wrocław · Wymeldowanie 11:00</span>
+        </div>
+
+        <div class="timeline">
+          <article class="event-card">
+            <div class="event-top">
+              <div>
+                <div class="event-time">DO 11:00 — WYMELDOWANIE</div>
+                <h4 class="event-name">Powrót do Wrocławia &amp; obiad po trasie</h4>
+                <div class="event-place">Górska Chata Jaworek, Wilkanów → Wrocław</div>
+              </div>
+            </div>
+            <p class="event-desc">
+              Poranne ogarnięcie chaty, wymeldowanie o <strong>11:00</strong>, a następnie spokojny powrót do Wrocławia
+              ze wspólnym obiadem gdzieś po trasie.
+            </p>
+            <div class="spec-row">
+              <span class="spec-chip"><strong>Check-out:</strong> 11:00</span>
+              <span class="spec-chip"><strong>Powrót:</strong> ok. 2 h jazdy do Wrocławia</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PACKING CHECKLIST -->
+    <section class="block" id="pakowanie">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">03 · Lista ekwipunku</div>
+          <h2 class="section-title">Co spakować na wyjazd</h2>
+        </div>
+        <button class="btn btn-ghost" id="reset-checklist" type="button">Wyczyść zaznaczenia</button>
+      </div>
+
+      <div class="checklist-grid">
+        <!-- Domek / Sauna / Balia -->
+        <div class="pack-card">
+          <div class="pack-head">
+            <h3 class="pack-title">Domek · Sauna i Balia</h3>
+            <span class="pack-count" id="count-chata">0 / 5</span>
+          </div>
+          <ul class="check-list" data-group="chata">
+            <li class="check-item">
+              <input type="checkbox" id="p-recznik" />
+              <label class="check-text" for="p-recznik">
+                Dodatkowy ręcznik
+                <small>Podstawowe ręczniki i pościel są na miejscu, ale przyda się zapas na saunę i balię</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-klapki" />
+              <label class="check-text" for="p-klapki">
+                Klapki
+                <small>Wygodne przejście między chatą, sauną i balią</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-szlafrok" />
+              <label class="check-text" for="p-szlafrok">
+                Szlafrok (jeśli masz)
+                <small>Mega komfort wieczorem po wyjściu z balii w listopadzie</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-kapielowki" />
+              <label class="check-text" for="p-kapielowki">
+                Kąpielówki / spodenki do balii
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-ciuchy" />
+              <label class="check-text" for="p-ciuchy">
+                Wygodne ubrania po domku &amp; ładowarka / powerbank
+              </label>
+            </li>
+          </ul>
+          <p class="pack-footer-note">Pościel i podstawowe ręczniki są zapewnione w Górskiej Chacie Jaworek.</p>
+        </div>
+
+        <!-- Góry / Piątek -->
+        <div class="pack-card">
+          <div class="pack-head">
+            <h3 class="pack-title">Góry (Jagodna) &amp; Piątek</h3>
+            <span class="pack-count" id="count-gory">0 / 5</span>
+          </div>
+          <ul class="check-list" data-group="gory">
+            <li class="check-item">
+              <input type="checkbox" id="p-czolowka" />
+              <label class="check-text" for="p-czolowka">
+                Czołówka + naładowane baterie
+                <small>Obowiązkowo — zachód słońca na Jagodnej ok. 15:50</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-buty" />
+              <label class="check-text" for="p-buty">
+                Buty trekkingowe / górskie
+                <small>8,5 km szlaku w końcówce listopada — może być błoto lub przymrozek</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-cieplo" />
+              <label class="check-text" for="p-cieplo">
+                Ciepła kurtka, czapka i rękawiczki
+                <small>Na wieży widokowej na 977 m n.p.m. potrafi dobrze wiać</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-gokarty" />
+              <label class="check-text" for="p-gokarty">
+                Wygodne buty sportowe na piątek
+                <small>Na gokarty Le Mans oraz aktywne cele w Prison Island</small>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="p-termos" />
+              <label class="check-text" for="p-termos">
+                Woda / termos na szlak + gotówka na schronisko
+              </label>
+            </li>
+          </ul>
+          <p class="pack-footer-note">Zaznaczenia zapisują się automatycznie w Twojej przeglądarce.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Egzekucja stanu wolnego · 27–29.11.2026 · <code>Sygn. akt EGZ 27–29/11/2026</code></div>
+      <div>Formuła „hop on, hop off” — do zobaczenia na trasie!</div>
+    </footer>
+  </main>
+
+  <!-- Mobile Sticky Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Szybki dostęp na telefonie">
+    <div class="mobile-dock-grid">
+      <a href="#plan" class="dock-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Plan
+      </a>
+      <a href="#mapa" class="dock-link dock-map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        Mapa i GPS
+      </a>
+      <a href="#pakowanie" class="dock-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Spakuj się
+      </a>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================
+         1. LOCATIONS DATA (Single source of truth)
+         ====================================================== */
+      const LOCATIONS = [
+        {
+          id: 'gokarty',
+          num: 1,
+          day: 'piatek',
+          dayLabel: 'Piątek 27.11',
+          time: '17:45 (jazdy 18:15 i 18:45)',
+          name: 'Gokarty Le Mans (Tarczyński Arena)',
+          shortName: 'Gokarty Le Mans',
+          address: 'al. Śląska 1, Wrocław (parking poziom 0)',
+          lat: 51.141186,
+          lng: 16.943807,
+          gpsText: '51.141186, 16.943807',
+          googleNav: 'https://www.google.com/maps/dir/?api=1&destination=51.141186,16.943807',
+          appleNav: 'https://maps.apple.com/?daddr=51.141186,16.943807&dirflg=d',
+          note: '2×10 min · Zbiórka o 17:45'
+        },
+        {
+          id: 'prison',
+          num: 2,
+          day: 'piatek',
+          dayLabel: 'Piątek 27.11',
+          time: '20:00',
+          name: 'Prison Island Wrocław',
+          shortName: 'Prison Island',
+          address: 'ul. Białoskórnicza 1, 50-134 Wrocław',
+          lat: 51.110700,
+          lng: 17.027355,
+          gpsText: '51.110700, 17.027355',
+          googleNav: 'https://www.google.com/maps/dir/?api=1&destination=Prison+Island+Bia%C5%82osk%C3%B3rnicza+1+Wroc%C5%82aw',
+          appleNav: 'https://maps.apple.com/?daddr=51.110700,17.027355&dirflg=d',
+          note: '22 cele · drużyny 3–4 os.'
+        },
+        {
+          id: 'odjazd',
+          num: 3,
+          day: 'piatek',
+          dayLabel: 'Piątek 27.11',
+          time: '~21:30',
+          name: 'Pub Odjazd (pod Nasypem)',
+          shortName: 'Pub Odjazd',
+          address: 'ul. Wojciecha Bogusławskiego, Wrocław',
+          lat: 51.100583,
+          lng: 17.027274,
+          gpsText: '51.100583, 17.027274',
+          googleNav: 'https://www.google.com/maps/dir/?api=1&destination=Odjazd+pub+Bogus%C5%82awskiego+Wroc%C5%82aw&travelmode=walking',
+          appleNav: 'https://maps.apple.com/?daddr=51.100583,17.027274&dirflg=w',
+          note: 'Piwo, jedzenie, integracja'
+        },
+        {
+          id: 'spalona',
+          num: 4,
+          day: 'sobota',
+          dayLabel: 'Sobota 28.11',
+          time: 'Wyjazd ~10:00 → Start trekkingu',
+          name: 'Przełęcz Spalona — Szlak na Jagodną (977 m)',
+          shortName: 'Przełęcz Spalona / Jagodna',
+          address: 'Spalona 6 (Schronisko PTTK Jagodna), Góry Bystrzyckie',
+          lat: 50.277112,
+          lng: 16.537312,
+          gpsText: '50.277112, 16.537312',
+          googleNav: 'https://www.google.com/maps/dir/?api=1&destination=50.277112,16.537312',
+          appleNav: 'https://maps.apple.com/?daddr=50.277112,16.537312&dirflg=d',
+          note: 'Niebieski szlak 8,5 km · Czołówki obowiązkowe!'
+        },
+        {
+          id: 'chata',
+          num: 5,
+          day: 'sobota',
+          dayLabel: 'Sobota–Niedziela',
+          time: 'Check-in 15:00 · Check-out 11:00',
+          name: 'Górska Chata Jaworek (Wilkanów)',
+          shortName: 'Górska Chata Jaworek',
+          address: '6PGM+XP Wilkanów · 50.227448, 16.734303',
+          lat: 50.2274475,
+          lng: 16.7343025,
+          gpsText: '50.2274475, 16.7343025',
+          googleNav: 'https://www.google.com/maps/dir/?api=1&destination=50.2274475,16.7343025',
+          appleNav: 'https://maps.apple.com/?daddr=50.2274475,16.7343025&dirflg=d',
+          note: 'Grill, sauna, balia · Zabierz dodatkowy ręcznik, klapki, szlafrok'
+        }
+      ];
+
+      const JAGODNA_SUMMIT = { lat: 50.252461, lng: 16.564417, name: 'Szczyt Jagodna (977 m)' };
+
+      let currentFilter = 'all';
+      let activeLocId = 'gokarty';
+      let leafletMap = null;
+      let leafletReady = false;
+      let leafletMarkers = {};
+      let leafletRoutes = [];
+      let tileLayers = {};
+      let activeLayerMode = 'streets';
+
+      /* ======================================================
+         2. TOAST HELPER & CLIPBOARD
+         ====================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('Skopiowano GPS: ' + text),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Skopiowano GPS: ' + text);
+        } catch (e) {
+          showToast('Współrzędne: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ======================================================
+         3. COUNTDOWN TIMER TO 27.11.2026 17:45 CET
+         ====================================================== */
+      function updateCountdown() {
+        const target = new Date('2026-11-27T17:45:00+01:00').getTime();
+        const end = new Date('2026-11-29T11:00:00+01:00').getTime();
+        const now = Date.now();
+        const label = document.getElementById('countdown-label');
+
+        if (now >= end) {
+          label.textContent = 'Misja zakończona · 27–29.11.2026';
+          ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(id => (document.getElementById(id).textContent = '00'));
+          return;
+        }
+        if (now >= target) {
+          label.textContent = 'OPERACJA W TOKU — POWODZENIA!';
+          ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(id => (document.getElementById(id).textContent = '00'));
+          return;
+        }
+
+        const diff = target - now;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ======================================================
+         4. RENDER LOCATION LIST & SELECTED ACTION BAR
+         ====================================================== */
+      function getVisibleLocations() {
+        if (currentFilter === 'all') return LOCATIONS;
+        return LOCATIONS.filter(l => l.day === currentFilter);
+      }
+
+      function renderLocationList() {
+        const panel = document.getElementById('loc-list-panel');
+        const visible = getVisibleLocations();
+        panel.innerHTML = visible.map(loc => `
+          <div class="loc-item ${loc.id === activeLocId ? 'active' : ''}" data-loc-id="${loc.id}" data-day="${loc.day}">
+            <div class="loc-item-top">
+              <span class="loc-num">${loc.num}</span>
+              <div class="loc-meta">
+                <div class="loc-time-row">
+                  <span>${loc.dayLabel}</span>
+                  <span>${loc.time}</span>
+                </div>
+                <div class="loc-title">${loc.name}</div>
+                <div class="loc-sub">${loc.address}</div>
+              </div>
+            </div>
+            <div class="loc-item-actions">
+              <a class="loc-mini-nav" href="${loc.googleNav}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                Nawiguj ↗
+              </a>
+              <button class="loc-mini-copy" type="button" data-copy-loc="${loc.gpsText}" onclick="event.stopPropagation()">
+                Kopiuj GPS
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        panel.querySelectorAll('.loc-item').forEach(el => {
+          el.addEventListener('click', () => selectLocation(el.dataset.locId, true));
+        });
+        panel.querySelectorAll('[data-copy-loc]').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.copyLoc));
+        });
+      }
+
+      function updateSelectedBar() {
+        const loc = LOCATIONS.find(l => l.id === activeLocId) || LOCATIONS[0];
+        document.getElementById('sel-kicker').textContent = `PUNKT ${loc.num} · ${loc.dayLabel.toUpperCase()} · ${loc.time}`;
+        document.getElementById('sel-name').textContent = loc.name;
+        document.getElementById('sel-addr').textContent = `${loc.address} · GPS: ${loc.gpsText}`;
+        document.getElementById('sel-gmaps-nav').href = loc.googleNav;
+        document.getElementById('sel-apple-nav').href = loc.appleNav;
+        document.getElementById('sel-copy-gps').onclick = () => copyText(loc.gpsText);
+      }
+
+      /* ======================================================
+         5. BUILT-IN INTERACTIVE GEOGRAPHIC SVG MAP (Works offline & in CSP)
+         ====================================================== */
+      function renderSvgMap() {
+        const svg = document.getElementById('svg-map');
+        const visible = getVisibleLocations();
+
+        // Compute geographic bounding box based on active filter
+        let minLat, maxLat, minLng, maxLng, subtitle;
+        if (currentFilter === 'piatek') {
+          minLat = 51.088; maxLat = 51.154;
+          minLng = 16.918; maxLng = 17.058;
+          subtitle = 'WROCŁAW — ETAP I (PIĄTEK 27.11)';
+        } else if (currentFilter === 'sobota') {
+          minLat = 50.205; maxLat = 50.298;
+          minLng = 16.495; maxLng = 16.785;
+          subtitle = 'GÓRY BYSTRZYCKIE & WILKANÓW — ETAP II (SOBOTA 28.11)';
+        } else {
+          minLat = 50.14; maxLat = 51.24;
+          minLng = 16.32; maxLng = 17.28;
+          subtitle = 'DOLNY ŚLĄSK — PEŁNA TRASA (WROCŁAW ↔ ZIEMIA KŁODZKA)';
+        }
+
+        const W = 800, H = 500;
+        const padX = 76, padY = 66;
+        const proj = (lat, lng) => {
+          const x = padX + ((lng - minLng) / (maxLng - minLng)) * (W - padX * 2);
+          const y = H - padY - ((lat - minLat) / (maxLat - minLat)) * (H - padY * 2);
+          return { x, y };
+        };
+
+        let html = '';
+
+        // Topographic subtle contour arcs
+        html += `<defs>
+          <radialGradient id="glowFri" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c93b2b" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#c93b2b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowSat" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#4f8261" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#4f8261" stop-opacity="0"/>
+          </radialGradient>
+        </defs>`;
+
+        // Coordinate tick marks on borders (tactical map frame)
+        for (let i = 1; i <= 5; i++) {
+          const gx = (W / 6) * i;
+          const gy = (H / 6) * i;
+          html += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="rgba(243,237,226,0.04)" stroke-width="1"/>`;
+          html += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="rgba(243,237,226,0.04)" stroke-width="1"/>`;
+        }
+
+        // Context geography hints
+        if (currentFilter === 'piatek') {
+          // Approximate Odra river curve through Wrocław
+          const riverPts = [
+            proj(51.148, 16.925), proj(51.132, 16.972),
+            proj(51.118, 17.015), proj(51.114, 17.048)
+          ];
+          const rPath = `M ${riverPts[0].x} ${riverPts[0].y} Q ${riverPts[1].x} ${riverPts[1].y} ${riverPts[2].x} ${riverPts[2].y} T ${riverPts[3].x} ${riverPts[3].y}`;
+          html += `<path d="${rPath}" fill="none" stroke="rgba(104, 152, 184, 0.24)" stroke-width="14" stroke-linecap="round"/>`;
+          html += `<text x="${riverPts[1].x + 8}" y="${riverPts[1].y - 12}" fill="rgba(130, 176, 206, 0.48)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">ODRA</text>`;
+        } else if (currentFilter === 'sobota') {
+          // Jagodna mountain contour rings + summit triangle
+          const sum = proj(JAGODNA_SUMMIT.lat, JAGODNA_SUMMIT.lng);
+          const sp = proj(50.277112, 16.537312);
+          [95, 65, 38].forEach((r, idx) => {
+            html += `<ellipse cx="${sum.x}" cy="${sum.y}" rx="${r * 1.3}" ry="${r * 0.85}" fill="none" stroke="rgba(122, 181, 141, ${0.1 + idx * 0.06})" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+          });
+          // Blue trail line from Przełęcz Spalona to Jagodna summit
+          html += `<line x1="${sp.x}" y1="${sp.y}" x2="${sum.x}" y2="${sum.y}" stroke="#5b9bd5" stroke-width="3" stroke-dasharray="6 4"/>`;
+          html += `<polygon points="${sum.x},${sum.y - 9} ${sum.x - 8},${sum.y + 6} ${sum.x + 8},${sum.y + 6}" fill="#d4a24c" stroke="#11100f" stroke-width="1.5"/>`;
+          html += `<text x="${sum.x + 12}" y="${sum.y + 4}" fill="#d4a24c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">JAGODNA 977 m ▲</text>`;
+          html += `<text x="${(sp.x + sum.x) / 2 - 58}" y="${(sp.y + sum.y) / 2 + 12}" fill="#7db6ea" font-family="JetBrains Mono, monospace" font-size="10">niebieski szlak 8,5 km</text>`;
+        } else {
+          // Regional reference labels (Wrocław / Kotlina Kłodzka)
+          const wro = proj(51.11, 17.03);
+          const kl = proj(50.26, 16.64);
+          html += `<circle cx="${wro.x}" cy="${wro.y}" r="56" fill="url(#glowFri)"/>`;
+          html += `<circle cx="${kl.x}" cy="${kl.y}" r="74" fill="url(#glowSat)"/>`;
+          html += `<text x="${wro.x - 130}" y="${wro.y - 36}" fill="rgba(243,237,226,0.34)" font-family="Oswald, sans-serif" font-size="16" letter-spacing="3">WROCŁAW</text>`;
+          html += `<text x="${kl.x - 90}" y="${kl.y + 52}" fill="rgba(136,197,156,0.42)" font-family="Oswald, sans-serif" font-size="15" letter-spacing="3">GÓRY BYSTRZYCKIE / WILKANÓW</text>`;
+        }
+
+        // Route Polylines
+        const friPts = visible.filter(l => l.day === 'piatek').map(l => proj(l.lat, l.lng));
+        if (friPts.length > 1) {
+          const d = friPts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+          html += `<path d="${d}" fill="none" stroke="#c93b2b" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.85"/>`;
+        }
+        const satPts = visible.filter(l => l.day === 'sobota').map(l => proj(l.lat, l.lng));
+        if (satPts.length > 1) {
+          const d = satPts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+          html += `<path d="${d}" fill="none" stroke="#4f8261" stroke-width="2.8" stroke-dasharray="6 5" opacity="0.9"/>`;
+        }
+        if (currentFilter === 'all') {
+          const p3 = proj(51.100583, 17.027274);
+          const p4 = proj(50.277112, 16.537312);
+          html += `<path d="M ${p3.x} ${p3.y} Q ${(p3.x + p4.x)/2 + 34} ${(p3.y + p4.y)/2} ${p4.x} ${p4.y}" fill="none" stroke="rgba(212,162,76,0.45)" stroke-width="2" stroke-dasharray="4 6"/>`;
+          html += `<text x="${(p3.x + p4.x)/2 + 24}" y="${(p3.y + p4.y)/2}" fill="rgba(212,162,76,0.78)" font-family="JetBrains Mono, monospace" font-size="11">~120 km · ok. 2 h</text>`;
+        }
+
+        // Markers
+        visible.forEach(loc => {
+          const p = proj(loc.lat, loc.lng);
+          const isActive = loc.id === activeLocId;
+          const color = loc.day === 'piatek' ? '#c93b2b' : '#4f8261';
+
+          // Smart label placement to avoid overlap in overview mode
+          let lx = p.x + 18, ly = p.y + 4, anchor = 'start';
+          if (currentFilter === 'all') {
+            if (loc.id === 'gokarty') { lx = p.x - 18; ly = p.y - 10; anchor = 'end'; }
+            if (loc.id === 'prison') { lx = p.x + 18; ly = p.y - 8; }
+            if (loc.id === 'odjazd') { lx = p.x + 18; ly = p.y + 16; }
+            if (loc.id === 'spalona') { lx = p.x - 16; ly = p.y - 12; anchor = 'end'; }
+            if (loc.id === 'chata') { lx = p.x + 18; ly = p.y + 6; }
+          } else if (currentFilter === 'piatek') {
+            if (loc.id === 'gokarty') { lx = p.x + 18; ly = p.y + 4; }
+            if (loc.id === 'prison') { lx = p.x - 18; ly = p.y - 6; anchor = 'end'; }
+            if (loc.id === 'odjazd') { lx = p.x - 18; ly = p.y + 10; anchor = 'end'; }
+          } else if (currentFilter === 'sobota') {
+            if (loc.id === 'spalona') { lx = p.x + 18; ly = p.y - 6; }
+            if (loc.id === 'chata') { lx = p.x - 18; ly = p.y + 5; anchor = 'end'; }
+          }
+
+          html += `<g class="svg-pin" data-loc-id="${loc.id}" style="cursor:pointer;">`;
+          if (isActive) {
+            html += `<circle cx="${p.x}" cy="${p.y}" r="22" fill="none" stroke="#d4a24c" stroke-width="2" opacity="0.8"/>`;
+          }
+          html += `<circle cx="${p.x}" cy="${p.y}" r="${isActive ? 15 : 13}" fill="${color}" stroke="${isActive ? '#d4a24c' : '#f3ede2'}" stroke-width="${isActive ? 3 : 2}"/>`;
+          html += `<text x="${p.x}" y="${p.y + 4.5}" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${loc.num}</text>`;
+
+          // Label pill background
+          const textW = loc.shortName.length * 7.2 + 16;
+          const rectX = anchor === 'end' ? lx - textW + 6 : lx - 6;
+          html += `<rect x="${rectX}" y="${ly - 13}" width="${textW}" height="20" rx="4" fill="rgba(17,16,15,0.86)" stroke="${isActive ? 'rgba(212,162,76,0.7)' : 'rgba(243,237,226,0.16)'}" stroke-width="1"/>`;
+          html += `<text x="${lx}" y="${ly + 1}" text-anchor="${anchor}" fill="${isActive ? '#f3ede2' : '#d2c9bc'}" font-family="Inter, sans-serif" font-size="11.5" font-weight="${isActive ? 700 : 500}">${loc.shortName}</text>`;
+          html += `</g>`;
+        });
+
+        // Map HUD Header & Legend
+        html += `<rect x="16" y="14" width="380" height="26" rx="5" fill="rgba(17,16,15,0.82)" stroke="rgba(243,237,226,0.12)"/>`;
+        html += `<text x="26" y="31" fill="#d4a24c" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1">${subtitle}</text>`;
+
+        // Compass rose top-right
+        html += `<g transform="translate(756, 42)" opacity="0.65">
+          <circle cx="0" cy="0" r="16" fill="rgba(17,16,15,0.75)" stroke="rgba(243,237,226,0.2)"/>
+          <polygon points="0,-11 -3.5,2 0,-1 3.5,2" fill="#c93b2b"/>
+          <polygon points="0,11 -3.5,-2 0,1 3.5,-2" fill="#aba193"/>
+          <text x="0" y="-19" text-anchor="middle" fill="#aba193" font-family="JetBrains Mono, monospace" font-size="9">N</text>
+        </g>`;
+
+        // Legend bottom-left
+        html += `<g transform="translate(16, 464)">
+          <rect x="0" y="0" width="248" height="24" rx="5" fill="rgba(17,16,15,0.82)" stroke="rgba(243,237,226,0.12)"/>
+          <circle cx="14" cy="12" r="5" fill="#c93b2b"/>
+          <text x="25" y="16" fill="#d2c9bc" font-family="Inter, sans-serif" font-size="11">Piątek (Wrocław)</text>
+          <circle cx="132" cy="12" r="5" fill="#4f8261"/>
+          <text x="143" y="16" fill="#d2c9bc" font-family="Inter, sans-serif" font-size="11">Sobota (Góry / Chata)</text>
+        </g>`;
+
+        svg.innerHTML = html;
+
+        svg.querySelectorAll('.svg-pin').forEach(pin => {
+          pin.addEventListener('click', () => selectLocation(pin.dataset.locId, true));
+        });
+      }
+
+      /* ======================================================
+         6. PROGRESSIVE LEAFLET LIVE MAP LOADER
+         ====================================================== */
+      function initLeafletIfAvailable() {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.async = true;
+        script.onload = function () {
+          if (typeof window.L === 'undefined') return;
+          setupLeafletMap();
+        };
+        document.head.appendChild(script);
+      }
+
+      function setupLeafletMap() {
+        const L = window.L;
+        const container = document.getElementById('leaflet-map');
+        container.classList.add('visible');
+
+        leafletMap = L.map('leaflet-map', {
+          zoomControl: true,
+          scrollWheelZoom: false
+        });
+
+        tileLayers.streets = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          maxZoom: 19
+        });
+
+        tileLayers.topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap, OpenTopoMap',
+          maxZoom: 17
+        });
+
+        tileLayers.streets.addTo(leafletMap);
+        leafletReady = true;
+
+        document.getElementById('map-layer-controls').style.display = 'inline-flex';
+        document.getElementById('map-status-text').textContent = 'Mapa interaktywna · Kliknij pinezkę lub punkt z listy';
+
+        document.querySelectorAll('[data-layer]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.layer;
+            activeLayerMode = mode;
+            document.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('active', b === btn));
+            if (mode === 'schematic') {
+              container.classList.remove('visible');
+            } else {
+              container.classList.add('visible');
+              Object.values(tileLayers).forEach(tl => {
+                if (leafletMap.hasLayer(tl)) leafletMap.removeLayer(tl);
+              });
+              tileLayers[mode].addTo(leafletMap);
+              setTimeout(() => leafletMap.invalidateSize(), 60);
+            }
+          });
+        });
+
+        renderLeafletMarkers(true);
+      }
+
+      function renderLeafletMarkers(fitBounds) {
+        if (!leafletReady || !leafletMap) return;
+        const L = window.L;
+
+        Object.values(leafletMarkers).forEach(m => leafletMap.removeLayer(m));
+        leafletRoutes.forEach(r => leafletMap.removeLayer(r));
+        leafletMarkers = {};
+        leafletRoutes = [];
+
+        const visible = getVisibleLocations();
+
+        // Draw route lines
+        const friCoords = visible.filter(l => l.day === 'piatek').map(l => [l.lat, l.lng]);
+        if (friCoords.length > 1) {
+          leafletRoutes.push(L.polyline(friCoords, { color: '#c93b2b', weight: 3, dashArray: '7 7', opacity: 0.85 }).addTo(leafletMap));
+        }
+        const satCoords = visible.filter(l => l.day === 'sobota').map(l => [l.lat, l.lng]);
+        if (satCoords.length > 1) {
+          leafletRoutes.push(L.polyline(satCoords, { color: '#4f8261', weight: 3, dashArray: '7 7', opacity: 0.9 }).addTo(leafletMap));
+        }
+        if (currentFilter === 'sobota') {
+          // Show Jagodna summit marker & blue trail hint
+          const sp = LOCATIONS.find(l => l.id === 'spalona');
+          leafletRoutes.push(L.polyline([[sp.lat, sp.lng], [JAGODNA_SUMMIT.lat, JAGODNA_SUMMIT.lng]], {
+            color: '#3b82f6', weight: 3, dashArray: '5 5', opacity: 0.9
+          }).addTo(leafletMap));
+          const summitPin = L.circleMarker([JAGODNA_SUMMIT.lat, JAGODNA_SUMMIT.lng], {
+            radius: 7, fillColor: '#d4a24c', color: '#11100f', weight: 2, fillOpacity: 1
+          }).bindPopup('<div class="popup-title">Szczyt Jagodna (977 m n.p.m.)</div><div class="popup-addr">Wieża widokowa 23 m · Korona Gór Polskich</div>').addTo(leafletMap);
+          leafletRoutes.push(summitPin);
+        }
+
+        visible.forEach(loc => {
+          const isActive = loc.id === activeLocId;
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-pin ${loc.day === 'piatek' ? 'pin-fri' : 'pin-sat'} ${isActive ? 'pin-active' : ''}">${loc.num}</div>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+            popupAnchor: [0, -16]
+          });
+          const marker = L.marker([loc.lat, loc.lng], { icon }).addTo(leafletMap);
+          marker.bindPopup(`
+            <div class="popup-time">${loc.dayLabel} · ${loc.time}</div>
+            <div class="popup-title">${loc.num}. ${loc.name}</div>
+            <div class="popup-addr">${loc.address}</div>
+            <a class="popup-nav-btn" href="${loc.googleNav}" target="_blank" rel="noopener">Nawiguj w Google Maps ↗</a>
+          `);
+          marker.on('click', () => selectLocation(loc.id, false));
+          leafletMarkers[loc.id] = marker;
+        });
+
+        if (fitBounds && visible.length) {
+          const bounds = L.latLngBounds(visible.map(l => [l.lat, l.lng]));
+          if (currentFilter === 'sobota') bounds.extend([JAGODNA_SUMMIT.lat, JAGODNA_SUMMIT.lng]);
+          leafletMap.fitBounds(bounds, { padding: [46, 46], maxZoom: 14 });
+        }
+      }
+
+      /* ======================================================
+         7. LOCATION SELECTION & MAP FILTERS
+         ====================================================== */
+      function selectLocation(locId, flyTo) {
+        const loc = LOCATIONS.find(l => l.id === locId);
+        if (!loc) return;
+
+        // If location is hidden under current map filter, switch filter to all
+        if (currentFilter !== 'all' && loc.day !== currentFilter) {
+          setMapFilter('all', false);
+        }
+
+        activeLocId = locId;
+        renderLocationList();
+        updateSelectedBar();
+        renderSvgMap();
+
+        if (leafletReady && leafletMap) {
+          renderLeafletMarkers(false);
+          const marker = leafletMarkers[locId];
+          if (flyTo && activeLayerMode !== 'schematic') {
+            leafletMap.flyTo([loc.lat, loc.lng], loc.day === 'piatek' ? 14 : 13, { duration: 0.7 });
+          }
+          if (marker) marker.openPopup();
+        }
+      }
+
+      function setMapFilter(filter, fit) {
+        currentFilter = filter;
+        document.querySelectorAll('[data-map-filter]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mapFilter === filter);
+        });
+        const visible = getVisibleLocations();
+        if (!visible.some(l => l.id === activeLocId) && visible.length) {
+          activeLocId = visible[0].id;
+        }
+        renderLocationList();
+        updateSelectedBar();
+        renderSvgMap();
+        if (leafletReady) renderLeafletMarkers(fit !== false);
+      }
+
+      document.querySelectorAll('[data-map-filter]').forEach(btn => {
+        btn.addEventListener('click', () => setMapFilter(btn.dataset.mapFilter, true));
+      });
+
+      // Focus buttons inside timeline cards
+      document.querySelectorAll('[data-focus-loc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const locId = btn.dataset.focusLoc;
+          document.getElementById('mapa').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => selectLocation(locId, true), 260);
+        });
+      });
+
+      // Copy GPS buttons inside timeline cards
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy));
+      });
+
+      /* ======================================================
+         8. TIMELINE DAY FILTER
+         ====================================================== */
+      document.querySelectorAll('[data-day-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.dayFilter;
+          document.querySelectorAll('[data-day-filter]').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.day-block').forEach(block => {
+            block.classList.toggle('hidden', val !== 'all' && block.dataset.day !== val);
+          });
+        });
+      });
+
+      /* ======================================================
+         9. INTERACTIVE PACKING CHECKLIST (localStorage)
+         ====================================================== */
+      const STORAGE_KEY = 'egz_kawalerski_pack_v1';
+
+      function loadChecklist() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (e) { saved = {}; }
+
+        document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+          cb.checked = Boolean(saved[cb.id]);
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+        });
+        updateChecklistCounts();
+      }
+
+      function saveChecklist() {
+        const state = {};
+        document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+          state[cb.id] = cb.checked;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function updateChecklistCounts() {
+        ['chata', 'gory'].forEach(group => {
+          const list = document.querySelector(`.check-list[data-group="${group}"]`);
+          const inputs = list.querySelectorAll('input[type="checkbox"]');
+          const done = Array.from(inputs).filter(i => i.checked).length;
+          document.getElementById('count-' + group).textContent = `${done} / ${inputs.length}`;
+        });
+      }
+
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+          saveChecklist();
+          updateChecklistCounts();
+        });
+      });
+
+      document.getElementById('reset-checklist').addEventListener('click', () => {
+        document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+          cb.closest('.check-item').classList.remove('checked');
+        });
+        saveChecklist();
+        updateChecklistCounts();
+        showToast('Lista pakowania wyczyszczona');
+      });
+
+      /* ======================================================
+         10. INITIAL RENDER
+         ====================================================== */
+      renderLocationList();
+      updateSelectedBar();
+      renderSvgMap();
+      loadChecklist();
+      initLeafletIfAvailable();
+    })();
+  </script>
+</body>
+</html>
